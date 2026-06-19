@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sarah | SMS_Makers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+background:#000;
+color:#fff;
+}
+
+/* =========================
+   ACCUEIL
+========================= */
+
+#welcome{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#000;
+z-index:10;
+transition:1.2s;
+}
+
+.welcome-card{
+text-align:center;
+width:90%;
+max-width:520px;
+}
+
+.profile{
+width:220px;
+height:220px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid rgba(255,255,255,.2);
+box-shadow:0 0 40px rgba(255,255,255,.08);
+animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+.welcome-title{
+font-size:2.4rem;
+margin-top:20px;
+}
+
+.welcome-sub{
+margin-top:15px;
+opacity:.8;
+line-height:1.7;
+font-size:1rem;
+}
+
+.enter-btn{
+margin-top:30px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+background:white;
+color:black;
+font-weight:600;
+cursor:pointer;
+}
+
+/* =========================
+   EXPERIENCE
+========================= */
+
+#experience{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:1.5s;
+background:#000;
+}
+
+#experience.show{
+opacity:1;
+pointer-events:auto;
+}
+
+/* BACKGROUND INSTAGRAM (FIX MOBILE) */
+.bg{
+position:absolute;
+inset:0;
+background:url("images/sarah.jpeg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+filter:brightness(0.5) blur(5px);
+z-index:0;
+}
+
+/* DARK OVERLAY */
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(
+180deg,
+rgba(0,0,0,0.4),
+rgba(0,0,0,0.75)
+);
+z-index:1;
+}
+
+/* CONTENT */
+.content{
+position:relative;
+z-index:2;
+width:90%;
+max-width:900px;
+text-align:center;
+}
+
+/* PHOTO */
+.hero-photo{
+width:150px;
+height:150px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:25px;
+border:2px solid rgba(255,255,255,.2);
+box-shadow:0 0 40px rgba(255,255,255,.08);
+}
+
+/* MESSAGE CARD */
+.message-card{
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:20px;
+margin-top:20px;
+line-height:1.9;
+animation:fadeIn 1s ease;
+font-size:1.05rem;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* =========================
+   FINAL
+========================= */
+
+#final{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+opacity:0;
+pointer-events:none;
+transition:2s;
+z-index:20;
+}
+
+#final.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.final-box{
+width:90%;
+max-width:700px;
+}
+
+.final-photo{
+width:160px;
+height:160px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:20px;
+border:2px solid rgba(255,255,255,.2);
+}
+
+.final-title{
+font-size:2rem;
+margin-bottom:15px;
+}
+
+.signature{
+margin-top:30px;
+font-size:.85rem;
+opacity:.6;
+letter-spacing:2px;
+}
+
+/* =========================
+   MOBILE FIX
+========================= */
+
+@media (max-width:768px){
+
+.profile{
+width:170px;
+height:170px;
+}
+
+.hero-photo{
+width:130px;
+height:130px;
+}
+
+.welcome-title{
+font-size:1.9rem;
+}
+
+.welcome-sub{
+font-size:.95rem;
+padding:0 10px;
+}
+
+.message-card{
+font-size:1rem;
+padding:18px;
+line-height:1.7;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ACCUEIL -->
+<div id="welcome">
+
+  <div class="welcome-card">
+
+    <img src="images/7.jpeg" class="profile">
+
+    <div class="welcome-title">Salut Sarah 💜</div>
+
+    <div class="welcome-sub">
+      Nous avons préparé quelque chose pour toi.<br><br>
+      Un souvenir créé par SMS_Makers.
+    </div>
+
+    <button id="enterBtn" class="enter-btn">
+      Découvrir le message ✨
+    </button>
+
+  </div>
+
+</div>
+
+<!-- EXPERIENCE -->
+<div id="experience">
+
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="content">
+
+    <img src="images/7.jpeg" class="hero-photo">
+
+    <div id="messages"></div>
+
+  </div>
+
+</div>
+
+<!-- FINAL -->
+<div id="final">
+
+  <div class="final-box">
+
+    <img src="images/7.jpeg" class="final-photo">
+
+    <div class="final-title">Pour Sarah ❤️</div>
+
+    <div class="signature">
+      Créé par SMS_Makers
+    </div>
+
+  </div>
+
+</div>
+
+<audio id="music" src="audio/music.mpeg"></audio>
+
+<script>
+
+const welcome = document.getElementById("welcome");
+const enterBtn = document.getElementById("enterBtn");
+const experience = document.getElementById("experience");
+const messages = document.getElementById("messages");
+const final = document.getElementById("final");
+const music = document.getElementById("music");
+
+const scenes = [
+
+`Sarah,
+
+Chez SMS_Makers, certaines personnes méritent plus qu’un message.`,
+
+`Elles méritent une expérience.
+
+Une émotion.
+
+Un souvenir.`,
+
+`Ton énergie et ta présence
+laissent une trace naturelle.`,
+
+`Ce projet est simplement une façon de te remercier.`,
+
+`Continue de briller.
+
+Continue de créer.
+
+Continue d’être toi.`
+];
+
+let i = 0;
+
+function showScene(){
+
+if(i >= scenes.length){
+setTimeout(() => {
+final.classList.add("show");
+}, 2000);
+return;
+}
+
+const card = document.createElement("div");
+card.className = "message-card";
+card.innerText = scenes[i];
+
+messages.innerHTML = "";
+messages.appendChild(card);
+
+i++;
+
+setTimeout(() => {
+
+card.style.opacity = "0";
+card.style.transition = "1.2s";
+
+setTimeout(showScene, 1200);
+
+}, 2500);
+
+}
+
+enterBtn.addEventListener("click", () => {
+
+welcome.style.opacity = "0";
+welcome.style.pointerEvents = "none";
+
+experience.classList.add("show");
+
+/* musique (obligatoire après clic mobile) */
+music.volume = 0;
+music.play().catch(()=>{});
+
+let v = 0;
+let fade = setInterval(() => {
+if(v < 1){
+v += 0.03;
+music.volume = v;
+} else {
+clearInterval(fade);
+}
+}, 120);
+
+setTimeout(showScene, 1200);
+
+});
+
+</script>
+
+</body>
+</html>
